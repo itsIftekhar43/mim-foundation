@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getPartners } from "../services/partnerService";
+import { partnersData } from "../data/partnersData";
 import PartnerCard from "../components/PartnerCard";
 
 const Partners = () => {
@@ -8,10 +8,9 @@ const Partners = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPartners = async () => {
+    const fetchPartners = () => {
       try {
         setLoading(true);
-        const partnersData = await getPartners();
         setPartners(partnersData);
       } catch (err) {
         console.error('Error fetching partners:', err);

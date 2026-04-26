@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getUpcomingEvents } from "../services/eventService";
+import { categorizeEvents } from "../data/eventsData";
 import EventCard from "../components/EventCard";
 
 const UpcomingEvents = () => {
@@ -8,11 +8,11 @@ const UpcomingEvents = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchUpcomingEvents = async () => {
+    const fetchUpcomingEvents = () => {
       try {
         setLoading(true);
-        const events = await getUpcomingEvents();
-        setUpcomingEvents(events);
+        const { upcoming } = categorizeEvents();
+        setUpcomingEvents(upcoming);
       } catch (err) {
         console.error('Error fetching upcoming events:', err);
         setError('Failed to load upcoming events');

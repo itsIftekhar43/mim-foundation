@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getActivities } from "../services/activityService";
+import { activitiesData } from "../data/activitiesData";
 import ActivityCard from "../components/ActivityCard";
 
 const Activities = () => {
@@ -8,10 +8,9 @@ const Activities = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchActivities = async () => {
+    const fetchActivities = () => {
       try {
         setLoading(true);
-        const activitiesData = await getActivities();
         setActivities(activitiesData);
       } catch (err) {
         console.error('Error fetching activities:', err);

@@ -1,64 +1,21 @@
 const PartnerCard = ({ partner }) => {
   return (
-    <div className="col-lg-4 col-md-6 mb-4">
+    <div className="col-lg-4 col-md-6 px-3 mb-4">
       <div 
-        className="partner-card"
-        style={{
-          background: 'white',
-          borderRadius: '10px',
-          padding: '30px',
-          textAlign: 'center',
-          boxShadow: '0 3px 15px rgba(0,0,0,0.1)',
-          transition: 'all 0.3s ease',
-          height: '100%'
-        }}
-        onMouseOver={(e) => {
-          e.currentTarget.style.transform = 'translateY(-5px)';
-          e.currentTarget.style.boxShadow = '0 5px 25px rgba(0,0,0,0.15)';
-        }}
-        onMouseOut={(e) => {
-          e.currentTarget.style.transform = 'translateY(0)';
-          e.currentTarget.style.boxShadow = '0 3px 15px rgba(0,0,0,0.1)';
-        }}
+        className="partner-card bg-white rounded-lg p-8 text-center shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 h-full"
       >
-        <div 
-          className="partner-logo"
-          style={{
-            width: '100px',
-            height: '100px',
-            margin: '0 auto 20px',
-            borderRadius: '10px',
-            overflow: 'hidden',
-            background: '#ecf0f1',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
+        <div className="partner-logo w-24 h-24 mx-auto mb-5 rounded-xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shadow-inner">
           <img 
             src={partner.logo} 
             alt={partner.name}
-            style={{
-              maxWidth: '100%',
-              maxHeight: '100%',
-              objectFit: 'contain'
-            }}
+            className="w-full h-full object-contain p-2"
           />
         </div>
-        <h4>{partner.name}</h4>
-        <p className="text-muted" style={{ color: '#7f8c8d' }}>
+        <h4 className="text-lg font-bold text-gray-900 mb-3">{partner.name}</h4>
+        <p className="text-gray-600 text-sm mb-4 leading-relaxed">
           {partner.description}
         </p>
-        <span 
-          className="badge bg-primary"
-          style={{
-            background: '#3498db',
-            color: 'white',
-            padding: '0.25rem 0.5rem',
-            fontSize: '0.75rem',
-            borderRadius: '0.25rem'
-          }}
-        >
+        <span className="inline-block bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-md">
           {partner.type}
         </span>
       </div>

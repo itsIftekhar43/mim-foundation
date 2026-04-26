@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getPreviousEvents } from "../services/eventService";
+import { categorizeEvents } from "../data/eventsData";
 import EventCard from "../components/EventCard";
 
 const PreviousEvents = () => {
@@ -8,11 +8,11 @@ const PreviousEvents = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPreviousEvents = async () => {
+    const fetchPreviousEvents = () => {
       try {
         setLoading(true);
-        const events = await getPreviousEvents();
-        setPreviousEvents(events);
+        const { previous } = categorizeEvents();
+        setPreviousEvents(previous);
       } catch (err) {
         console.error('Error fetching previous events:', err);
         setError('Failed to load previous events');

@@ -1,137 +1,102 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
+  const location = useLocation();
+  
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
+
   return (
-    <>
-      {/* Header */}
-      <header className="header" style={{
-        background: 'linear-gradient(135deg, #2c3e50, #3498db)',
-        color: 'white',
-        padding: '1rem 0',
-        boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
-      }}>
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center gap-2 mb-2 md:mb-0">
-              <i className="bi bi-heart-fill text-2xl"></i>
-              <span className="text-xl font-bold">Foundation Trust</span>
-            </div>
-            <div className="header-contact text-sm">
-              <span className="me-3">
-                <i className="bi bi-telephone"></i> +1 234 567 8900
-              </span>
-              <span>
-                <i className="bi bi-envelope"></i> info@foundation.org
-              </span>
-            </div>
+    <header className="sticky top-0 z-50 shadow-lg">
+      {/* Gradient Background Header */}
+      <div className="bg-gradient-to-r from-slate-800 via-blue-900 to-slate-800">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-transform duration-300">
+                <i className="bi bi-heart-fill text-white text-2xl"></i>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-white uppercase tracking-wide">Nonprofit</div>
+                <div className="text-sm font-semibold text-orange-400 uppercase tracking-wider">Digital Mentor</div>
+              </div>
+            </Link>
+
+            {/* Navigation Tabs */}
+            <nav className="flex items-center gap-2">
+              <Link 
+                to="/" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                Home
+              </Link>
+              <Link 
+                to="/about" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/about') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                About Us
+              </Link>
+              <Link 
+                to="/events/upcoming" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/events/upcoming') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                Upcoming Events
+              </Link>
+              <Link 
+                to="/events/previous" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/events/previous') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                Previous Events
+              </Link>
+              <Link 
+                to="/partners" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/partners') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                Partners
+              </Link>
+              <Link 
+                to="/activities" 
+                className={`px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ${
+                  isActive('/activities') 
+                    ? 'bg-white text-slate-800 shadow-md' 
+                    : 'text-white hover:bg-white/10 hover:text-orange-400'
+                }`}
+              >
+                Activities
+              </Link>
+              <Link 
+                to="/donate" 
+                className="ml-3 px-7 py-2.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl hover:from-orange-600 hover:to-orange-700 transform hover:scale-105 transition-all duration-300"
+              >
+                Donate
+              </Link>
+            </nav>
           </div>
         </div>
-      </header>
-
-      {/* Navigation Tabs */}
-      <div className="container mx-auto px-4">
-        <ul className="nav nav-tabs" id="mainTabs" role="tablist" style={{
-          border: 'none',
-          background: 'white',
-          padding: '0',
-          margin: '20px 0 0 0',
-          boxShadow: '0 2px 5px rgba(0,0,0,0.1)',
-          display: 'flex',
-          listStyle: 'none'
-        }}>
-          <li className="nav-item">
-            <Link 
-              to="/" 
-              className="nav-link"
-              style={{
-                border: 'none',
-                color: '#2c3e50',
-                padding: '15px 25px',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                borderRadius: '0',
-                position: 'relative',
-                textDecoration: 'none'
-              }}
-            >
-              <i className="bi bi-house-door me-2"></i> Home
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link 
-              to="/events/upcoming" 
-              className="nav-link"
-              style={{
-                border: 'none',
-                color: '#2c3e50',
-                padding: '15px 25px',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                borderRadius: '0',
-                position: 'relative',
-                textDecoration: 'none'
-              }}
-            >
-              <i className="bi bi-calendar-event me-2"></i> Upcoming Events
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link 
-              to="/events/previous" 
-              className="nav-link"
-              style={{
-                border: 'none',
-                color: '#2c3e50',
-                padding: '15px 25px',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                borderRadius: '0',
-                position: 'relative',
-                textDecoration: 'none'
-              }}
-            >
-              <i className="bi bi-clock-history me-2"></i> Previous Events
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link 
-              to="/partners" 
-              className="nav-link"
-              style={{
-                border: 'none',
-                color: '#2c3e50',
-                padding: '15px 25px',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                borderRadius: '0',
-                position: 'relative',
-                textDecoration: 'none'
-              }}
-            >
-              <i className="bi bi-people me-2"></i> Partners
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link 
-              to="/activities" 
-              className="nav-link"
-              style={{
-                border: 'none',
-                color: '#2c3e50',
-                padding: '15px 25px',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                borderRadius: '0',
-                position: 'relative',
-                textDecoration: 'none'
-              }}
-            >
-              <i className="bi bi-activity me-2"></i> Activities
-            </Link>
-          </li>
-        </ul>
       </div>
-    </>
+    </header>
   );
 };
 
