@@ -77,11 +77,12 @@ const StatsCounter = () => {
       ref={statsRef}
       className="stats-section"
       style={{
-        background: 'linear-gradient(135deg, #3498db, #2c3e50)',
+        background: 'linear-gradient(135deg, #2563eb, #f97316)',
         color: 'white',
         padding: '40px 0',
         margin: '30px 0',
-        borderRadius: '10px'
+        borderRadius: '16px',
+        boxShadow: '0 20px 25px -5px rgba(37, 99, 235, 0.3), 0 10px 10px -5px rgba(249, 115, 22, 0.2)'
       }}
     >
       <div className="container mx-auto px-4">

@@ -3,6 +3,7 @@ import Carousel from "../components/Carousel";
 import StatsCounter from "../components/StatsCounter";
 import ActivityCard from "../components/ActivityCard";
 import { getActivities } from "../services/activityService";
+import logo from "../assets/mim-foundation-logo.jpg";
 
 const Home = () => {
   const [activities, setActivities] = useState([]);
@@ -28,15 +29,15 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="container mx-auto px-4">
+    <div className="container mx-auto px-4 mt-8">
       {/* Image Carousel */}
       <Carousel />
 
       {/* Mission Section */}
       <div 
-        className="mission-section"
+        className="modern-section"
         style={{
-          background: '#ecf0f1',
+          background: 'var(--bg-card)',
           padding: '40px',
           borderRadius: '10px',
           margin: '30px 0'

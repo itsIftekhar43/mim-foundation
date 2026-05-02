@@ -105,13 +105,13 @@ const Carousel = () => {
                 bottom: 0,
                 left: 0,
                 right: 0,
-                background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)',
+                background: 'linear-gradient(to top, rgba(37, 99, 235, 0.9), rgba(249, 115, 22, 0.7), transparent)',
                 color: 'white',
-                padding: '20px'
+                padding: '30px'
               }}
             >
-              <h3>{slide.title}</h3>
-              <p>{slide.description}</p>
+              <h3 style={{ fontSize: '1.75rem', fontWeight: 'bold', marginBottom: '8px' }}>{slide.title}</h3>
+              <p style={{ fontSize: '1rem', opacity: 0.95 }}>{slide.description}</p>
             </div>
           </div>
         ))}
